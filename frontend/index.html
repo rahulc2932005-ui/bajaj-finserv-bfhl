@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BFHL Challenge</title>
+</head>
+
+<body>
+
+<h2>BFHL Node Input</h2>
+
+<textarea id="input" rows="5" cols="40" placeholder="Example: A->B,A->C,B->D"></textarea>
+
+<br><br>
+
+<button onclick="sendData()">Submit</button>
+
+<pre id="output"></pre>
+
+<script>
+
+async function sendData(){
+
+const raw = document.getElementById("input").value;
+
+const arr = raw.split(",");
+
+const response = await fetch("http://localhost:3000/bfhl",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body: JSON.stringify({data:arr})
+});
+
+const result = await response.json();
+
+document.getElementById("output").innerText = JSON.stringify(result,null,2);
+
+}
+
+</script>
+
+</body>
+</html>
